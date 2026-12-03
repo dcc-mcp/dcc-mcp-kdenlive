@@ -8,7 +8,11 @@ modify Kdenlive startup files, or embed Python in Kdenlive.
 
 | Adapter | Core | Host | Python | Platforms |
 | --- | --- | --- | --- | --- |
-| 0.1.0 | >=0.20.28,<1.0.0 | Kdenlive 26.08.1 verified; installed MLT/FFprobe for rendering | 3.7 and 3.12 tested | Windows and Linux tested; macOS unverified |
+| 0.1.4 | >=0.20.28,<1.0.0 | Installed Kdenlive; MLT/FFprobe for rendering | >=3.7 | Windows and Linux CI; macOS unverified |
+
+The [acceptance record](docs/acceptance.md) describes a limited Kdenlive 26.08.1
+Windows observation, not a complete native save/reopen qualification. The
+experimental bridge requires a separately built host.
 
 Use a dedicated Python environment owned by the adapter. Package installation
 writes only that environment. Project tools write new output files in directories
@@ -23,25 +27,25 @@ the package does not download the editor, optional plugins or models.
 When the Core release catalog contains this adapter, inspect its install plan:
 
 ```sh
-dcc-mcp-cli install --dcc-type kdenlive
+dccmcp install --dcc-type kdenlive
 ```
 
 Check the selected interpreter, wheel URL, version and SHA-256 before executing
 the Core plan. The plan's presence is not evidence of a live editor instance.
 
 The independently usable manual path is to download the wheel, install manifest
-and SHA256SUMS from [v0.1.0](https://github.com/dcc-mcp/dcc-mcp-kdenlive/releases/tag/v0.1.0).
+and SHA256SUMS from [v0.1.4](https://github.com/dcc-mcp/dcc-mcp-kdenlive/releases/tag/v0.1.4).
 The wheel SHA-256 is:
 
 ```text
-eb3d1dd71164a00ad44bf2ff7a1e6f58075885df225f99ebb9ee8a8dd00cea2b
+4cb25b88217ea3d04a0cac00f68c12f7f34801243cf6ef83c8b4ab1d6d4da7b3
 ```
 
 Verify the downloaded bytes against SHA256SUMS before installation. GitHub CLI
 can independently verify the wheel's build provenance:
 
 ```sh
-gh attestation verify dcc_mcp_kdenlive-0.1.0-py3-none-any.whl --repo dcc-mcp/dcc-mcp-kdenlive
+gh attestation verify dcc_mcp_kdenlive-0.1.4-py3-none-any.whl --repo dcc-mcp/dcc-mcp-kdenlive
 ```
 
 ## Install and configure
@@ -49,13 +53,13 @@ gh attestation verify dcc_mcp_kdenlive-0.1.0-py3-none-any.whl --repo dcc-mcp/dcc
 Run these commands with the interpreter selected for the adapter environment:
 
 ```sh
-python -m pip install ./dcc_mcp_kdenlive-0.1.0-py3-none-any.whl
+python -m pip install ./dcc_mcp_kdenlive-0.1.4-py3-none-any.whl
 python -m dcc_mcp_kdenlive.cli --version
 python -m dcc_mcp_kdenlive.cli doctor
 ```
 
 Preserve the install manifest, checksums and pip installation metadata for the
-environment. Version 0.1.0 uses Core/pip package acquisition, not an adapter-owned
+environment. Version 0.1.4 uses Core/pip package acquisition, not an adapter-owned
 host installer. It does not expose synthetic `install`, `upgrade`, `status`,
 `verify` or `uninstall` CLI verbs or claim an adapter-owned SOP receipt.
 
@@ -80,9 +84,9 @@ service to that editor's lifetime. It does not attach a native scripting API.
 The service prints its MCP URL and instance UUID. In another terminal:
 
 ```sh
-dcc-mcp-cli list
-dcc-mcp-cli search --dcc-type kdenlive --query validate_project
-dcc-mcp-cli load-skill kdenlive-project --instance-id INSTANCE_ID
+dccmcp list
+dccmcp search --dcc-type kdenlive --query validate_project
+dccmcp load-skill kdenlive-project --instance-id INSTANCE_ID
 ```
 
 Follow the returned describe/call steps. Validate a disposable project file and
@@ -117,7 +121,7 @@ python -m pip uninstall dcc-mcp-kdenlive
 
 Pip removes files owned by the distribution. Project files, media, render outputs,
 Kdenlive settings and other packages remain user-owned. No host startup hooks
-need removal. Confirm the old instance is no longer routable with `dcc-mcp-cli list`.
+need removal. Confirm the old instance is no longer routable with `dccmcp list`.
 
 ## Troubleshooting
 

@@ -49,7 +49,7 @@ acquisition, integrity checks, setup, verification, upgrades and removal.
 Install the wheel from GitHub Releases (or `pip install .` from a checkout):
 
 ```sh
-python -m pip install ./dcc_mcp_kdenlive-0.1.0-py3-none-any.whl
+python -m pip install ./dcc_mcp_kdenlive-0.1.4-py3-none-any.whl
 dcc-mcp-kdenlive doctor
 dcc-mcp-kdenlive serve
 ```
@@ -60,8 +60,8 @@ its exact PID and native window handle:
 
 ```sh
 dcc-mcp-kdenlive serve --pid 1234 --hwnd 5678 --host-version 26.08.1
-dcc-mcp-cli list
-dcc-mcp-cli load-skill kdenlive-project --instance-id INSTANCE_ID
+dccmcp list
+dccmcp load-skill kdenlive-project --instance-id INSTANCE_ID
 ```
 
 GUI binding uses the exact PID and window handle without assuming a window title;
@@ -87,17 +87,18 @@ missing programs; install Kdenlive from its official distribution when needed.
 
 ## Agent capabilities
 
-Eight progressively loaded skill packages ship in the wheel:
+Nine progressively loaded skill packages ship in the wheel:
 
 | Skill | Tools |
 | --- | --- |
-| `kdenlive-project` | Create, inspect, validate and set guides |
+| `kdenlive-project` | Create, inspect, validate, set guides and package projects |
 | `kdenlive-media` | Import file/color/title producers and relink media |
 | `kdenlive-timeline` | Append with gaps, split, remove and ripple |
 | `kdenlive-effects` | Add/remove effects, keyframe parameters, compositions |
 | `kdenlive-catalog` | Query **installed** MLT services and native asset definitions |
 | `kdenlive-export` | Async MP4, WebM, ProRes MOV, WAV and single-frame RGBA PNG rendering |
 | `kdenlive-interchange` | FFprobe inspection and SRT subtitle authoring |
+| `kdenlive-native` | Experimental bridge handshake, timeline readback and undoable edits; requires a separately built host |
 | `kdenlive-setup` | Host and executable readiness |
 
 The catalog is dynamic: it exposes the effects/producers/transitions installed
@@ -111,7 +112,7 @@ recording, layouts and settings) use the existing `ui-control` skill. These are
 **UI routes, not claimed native APIs**. They depend on available controls and host
 features. See [coverage](docs/capabilities.md) and [live acceptance](docs/acceptance.md).
 
-Every document edit creates a **new file**. Existing outputs are never replaced.
+File-based document edits create a **new file**. Existing outputs are never replaced.
 Use the inspection result's `sha256` as `expected_sha256` to fence edits against
 stale input. Source files remain unchanged; opening the new artifact and checking
 the editor is a separate operation. Grouped and nested timeline mutations reject
@@ -123,7 +124,7 @@ Load `kdenlive-export`, describe `render_project`, then supply a new output path
 preset, and explicit inclusive `start` / `end` frames. The core returns an async
 job ID. Poll `jobs_get_status` until terminal; `jobs_cancel` cooperatively stops
 and reaps the render child. The final file is published only after FFprobe finds
-streams. The four encoding presets are portable defaults; other native export
+streams. The five presets include single-frame PNG; other native export
 configurations remain available through the editor.
 
 ## Development and releases
