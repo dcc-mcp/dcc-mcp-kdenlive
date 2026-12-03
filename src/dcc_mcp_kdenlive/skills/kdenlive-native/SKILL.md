@@ -1,7 +1,7 @@
 ---
 name: kdenlive-native
 description: Read and edit the live Kdenlive timeline through the opt-in C++ bridge with native undo and revision checks.
-compatibility: "Python 3.7+, dcc-mcp-core 0.20.28+, bridge-enabled Kdenlive 26.08.1"
+compatibility: "Python 3.7+, dcc-mcp-core 0.22.2+, bridge-enabled Kdenlive 26.08.1"
 metadata:
   dcc-mcp:
     dcc: kdenlive

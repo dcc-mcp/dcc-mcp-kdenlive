@@ -1,7 +1,7 @@
 ---
 name: kdenlive-media
 description: Add file media, native PNG stills, a color producer, or a Kdenlive title template to the project bin. Relink bin media and timeline instances to an existing local media file.
-compatibility: "Python 3.7+, dcc-mcp-core 0.20.28+, Kdenlive/MLT installed for native operations"
+compatibility: "Python 3.7+, dcc-mcp-core 0.22.2+, Kdenlive/MLT installed for native operations"
 metadata:
   dcc-mcp:
     dcc: kdenlive

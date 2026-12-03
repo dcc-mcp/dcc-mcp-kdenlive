@@ -45,7 +45,7 @@ The image is a generated illustration, not a live recording or export evidence.
 
 Follow the authoritative [installation and lifecycle runbook](install.md) for
 acquisition, integrity checks, setup, verification, upgrades and removal.
-The gateway examples use the standalone `dccmcp` CLI; Core 0.20.28 may provide
+The gateway examples use the standalone `dccmcp` CLI; Core 0.22.2 may provide
 only `dcc-mcp-cli`. If `dccmcp` is missing, follow the runbook's standalone CLI
 installation steps before running those examples.
 
