@@ -14,6 +14,44 @@ The [acceptance record](docs/acceptance.md) describes a limited Kdenlive 26.08.1
 Windows observation, not a complete native save/reopen qualification. The
 experimental bridge requires a separately built host.
 
+### CLI prerequisite
+
+The `dccmcp` commands below use the standalone CLI, which is released separately
+from Core. An older Core 0.20.28 installation may provide only `dcc-mcp-cli`;
+installing the adapter wheel does not by itself provide `dccmcp`. If it is
+missing, inspect and run the official standalone CLI 0.23.3 installer for your
+platform after obtaining permission. These examples use a dedicated directory
+to avoid replacing an older CLI installation.
+
+Linux x86-64 or macOS:
+
+```sh
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/v0.23.3/scripts/install-cli.sh -o install-dccmcp.sh
+cat install-dccmcp.sh
+sh ./install-dccmcp.sh --version v0.23.3 --install-dir "$HOME/.local/dccmcp-0.23.3/bin"
+export PATH="$HOME/.local/dccmcp-0.23.3/bin:$PATH"
+command -v dccmcp
+dccmcp --version
+```
+
+Windows x86-64 PowerShell:
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/v0.23.3/scripts/install-cli.ps1 -OutFile .\install-dccmcp.ps1
+Get-Content -Raw .\install-dccmcp.ps1
+$cliDir = Join-Path $env:LOCALAPPDATA 'dcc-mcp-cli\0.23.3\bin'
+& .\install-dccmcp.ps1 -Version v0.23.3 -InstallDir $cliDir
+$env:Path = "$cliDir;$env:Path"
+Get-Command dccmcp | Select-Object -ExpandProperty Source
+dccmcp --version
+```
+
+The Windows installer also adds its directory to the user PATH. In either case,
+check that the resolved executable and version are the intended ones before
+continuing. See the [standalone CLI installation guide](https://github.com/dcc-mcp/dcc-mcp-cli/blob/v0.23.3/README.md#install)
+for other supported distribution methods. CLI installation does not update the
+Core server or prove compatibility with a particular running host.
+
 Use a dedicated Python environment owned by the adapter. Package installation
 writes only that environment. Project tools write new output files in directories
 explicitly selected by the caller. Existing files are never overwritten.
