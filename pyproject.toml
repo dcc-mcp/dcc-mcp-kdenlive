@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.7"
 license = {text = "MIT"}
 authors = [{name = "loonghao", email = "hal.long@outlook.com"}]
-dependencies = ["dcc-mcp-core>=0.20.28,<1.0.0", "defusedxml>=0.7.1", "psutil>=5.9"]
+dependencies = ["dcc-mcp-core>=0.22.2,<1.0.0", "defusedxml>=0.7.1", "psutil>=5.9"]
 
 [project.urls]
 Repository = "https://github.com/dcc-mcp/dcc-mcp-kdenlive"

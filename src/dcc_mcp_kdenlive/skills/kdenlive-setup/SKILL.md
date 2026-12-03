@@ -1,7 +1,7 @@
 ---
 name: kdenlive-setup
 description: Report installed renderer tools and running Kdenlive processes without installing or starting the editor.
-compatibility: "Python 3.7+, dcc-mcp-core 0.20.28+, Kdenlive/MLT installed for native operations"
+compatibility: "Python 3.7+, dcc-mcp-core 0.22.2+, Kdenlive/MLT installed for native operations"
 metadata:
   dcc-mcp:
     dcc: kdenlive

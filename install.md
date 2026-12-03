@@ -8,7 +8,7 @@ modify Kdenlive startup files, or embed Python in Kdenlive.
 
 | Adapter | Core | Host | Python | Platforms |
 | --- | --- | --- | --- | --- |
-| 0.1.4 | >=0.20.28,<1.0.0 | Installed Kdenlive; MLT/FFprobe for rendering | >=3.7 | Windows and Linux CI; macOS unverified |
+| 0.1.4 | >=0.22.2,<1.0.0 | Installed Kdenlive; MLT/FFprobe for rendering | >=3.7 | Windows and Linux CI; macOS unverified |
 
 The [acceptance record](docs/acceptance.md) describes a limited Kdenlive 26.08.1
 Windows observation, not a complete native save/reopen qualification. The

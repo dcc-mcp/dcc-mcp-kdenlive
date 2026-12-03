@@ -1,7 +1,7 @@
 ---
 name: kdenlive-effects
 description: Attach an installed MLT audio/video effect to a producer or track. Producer effects affect all its uses. Update effect or composition parameters, including native MLT keyframe strings. Remove a user effect while preserving internal mixer filters. Add a composition between two tractor tracks for an inclusive frame range.
-compatibility: "Python 3.7+, dcc-mcp-core 0.20.28+, Kdenlive/MLT installed for native operations"
+compatibility: "Python 3.7+, dcc-mcp-core 0.22.2+, Kdenlive/MLT installed for native operations"
 metadata:
   dcc-mcp:
     dcc: kdenlive

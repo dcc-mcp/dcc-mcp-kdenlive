@@ -1,7 +1,7 @@
 ---
 name: kdenlive-timeline
 description: Append a clip at or after the playlist end, inserting a gap when needed. Split an ungrouped clip at an offset while preserving source ranges. Remove an ungrouped timeline item, leaving a gap or rippling that playlist.
-compatibility: "Python 3.7+, dcc-mcp-core 0.20.28+, Kdenlive/MLT installed for native operations"
+compatibility: "Python 3.7+, dcc-mcp-core 0.22.2+, Kdenlive/MLT installed for native operations"
 metadata:
   dcc-mcp:
     dcc: kdenlive
