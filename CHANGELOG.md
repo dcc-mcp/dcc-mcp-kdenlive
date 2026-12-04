@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.1.5](https://github.com/dcc-mcp/dcc-mcp-kdenlive/compare/v0.1.4...v0.1.5) (2026-12-04)
+
+
+### Bug Fixes
+
+* require DCC-MCP Core 0.22.2 ([c219d37](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/c219d372ff898102d82884ad96b93aaa6b2da5dd))
+
+
+### Documentation
+
+* explain standalone CLI prerequisite ([06500c3](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/06500c3c5d9154c2fe70b072a83710d52b327ca1))
+* refresh Kdenlive release and capabilities ([7cc799e](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/7cc799ebb06f14cbe504375cf40335155ea4bb2e))
+* refresh the generated DCC-MCP host matrix pointer ([0aabfa6](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/0aabfa64034d6507069f0c9fdf79b255fe69df73))
+* refresh the generated DCC-MCP host matrix pointer ([512f188](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/512f188235f81bd408caff6c0a6523560017391e))
+* refresh the generated DCC-MCP host matrix pointer ([#24](https://github.com/dcc-mcp/dcc-mcp-kdenlive/issues/24)) ([5a83cba](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/5a83cbad7c987e32b86a5314996951ac91311c3b))
+* refresh the generated DCC-MCP host matrix pointer ([#29](https://github.com/dcc-mcp/dcc-mcp-kdenlive/issues/29)) ([f27186a](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/f27186a5ed7c2f15b1b879d746493f6b810de1bf))
+
 ## [0.1.4](https://github.com/dcc-mcp/dcc-mcp-kdenlive/compare/v0.1.3...v0.1.4) (2026-10-09)
 
 
