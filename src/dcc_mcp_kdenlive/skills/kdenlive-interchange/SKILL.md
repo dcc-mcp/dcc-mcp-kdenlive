@@ -1,7 +1,7 @@
 ---
 name: kdenlive-interchange
 description: Inspect actual audio/video streams and format using FFprobe. Write validated, ordered subtitle cues to a new UTF-8 SRT file for editor import.
-compatibility: "Python 3.7+, dcc-mcp-core 0.20.28+, Kdenlive/MLT installed for native operations"
+compatibility: "Python 3.7+, dcc-mcp-core 0.22.2+, Kdenlive/MLT installed for native operations"
 metadata:
   dcc-mcp:
     dcc: kdenlive

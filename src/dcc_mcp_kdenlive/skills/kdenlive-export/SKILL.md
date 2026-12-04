@@ -1,7 +1,7 @@
 ---
 name: kdenlive-export
 description: Render an explicit frame range through MLT to MP4, WebM, ProRes MOV or WAV, or one RGBA PNG frame. Poll core jobs_get_status; use jobs_cancel to cancel.
-compatibility: "Python 3.7+, dcc-mcp-core 0.20.28+, Kdenlive/MLT installed for native operations"
+compatibility: "Python 3.7+, dcc-mcp-core 0.22.2+, Kdenlive/MLT installed for native operations"
 metadata:
   dcc-mcp:
     dcc: kdenlive

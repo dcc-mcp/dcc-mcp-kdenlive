@@ -264,7 +264,7 @@ def generate():
             + group
             + "\ndescription: "
             + " ".join(functions.values())
-            + '\ncompatibility: "Python 3.7+, dcc-mcp-core 0.20.28+, Kdenlive/MLT installed for native operations"\nmetadata:\n  dcc-mcp:\n    dcc: kdenlive\n    layer: domain\n    version: "0.1.0" # x-release-please-version\n    tools: tools.yaml\n    tags: [kdenlive, video, pipeline]\n    search-hint: "Kdenlive '
+            + '\ncompatibility: "Python 3.7+, dcc-mcp-core 0.22.2+, Kdenlive/MLT installed for native operations"\nmetadata:\n  dcc-mcp:\n    dcc: kdenlive\n    layer: domain\n    version: "0.1.0" # x-release-please-version\n    tools: tools.yaml\n    tags: [kdenlive, video, pipeline]\n    search-hint: "Kdenlive '
             + group
             + " "
             + " ".join(functions)

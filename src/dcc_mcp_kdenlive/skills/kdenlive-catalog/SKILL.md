@@ -1,7 +1,7 @@
 ---
 name: kdenlive-catalog
 description: Discover all installed MLT services or describe one service and its parameters. List installed Kdenlive effects, transitions, titles, profiles, export presets, generators, lumas or LUTs. Read the native parameters from an installed XML asset definition.
-compatibility: "Python 3.7+, dcc-mcp-core 0.20.28+, Kdenlive/MLT installed for native operations"
+compatibility: "Python 3.7+, dcc-mcp-core 0.22.2+, Kdenlive/MLT installed for native operations"
 metadata:
   dcc-mcp:
     dcc: kdenlive

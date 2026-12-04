@@ -1,7 +1,7 @@
 ---
 name: kdenlive-project
 description: Create a Kdenlive project with audio and video tracks. Inspect the file profile, bin, tracks, clips and effects; does not read live editor state. Validate XML references, IDs, frame rate and entry ranges. Replace project guide markers in a new file.
-compatibility: "Python 3.7+, dcc-mcp-core 0.20.28+, Kdenlive/MLT installed for native operations"
+compatibility: "Python 3.7+, dcc-mcp-core 0.22.2+, Kdenlive/MLT installed for native operations"
 metadata:
   dcc-mcp:
     dcc: kdenlive
