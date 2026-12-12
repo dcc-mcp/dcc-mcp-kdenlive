@@ -1,4 +1,11 @@
-# DCC-MCP Kdenlive
+# DCC Buddy for Kdenlive
+
+<picture>
+  <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/kdenlive/icon-dark.svg" width="32" height="32">
+  <source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/kdenlive/icon-light.svg" width="32" height="32">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/kdenlive/lockup-dark.svg">
+  <img src="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/kdenlive/lockup-light.svg" alt="DCC Buddy for Kdenlive" width="600">
+</picture>
 
 Agent tools for Kdenlive project files, installed effects and transitions, media,
 subtitles, and MLT rendering. Uses the DCC-MCP Core gateway, skill discovery,
@@ -42,6 +49,14 @@ The image is a generated illustration, not a live recording or export evidence.
 [Image sources, attribution and the original Kdenlive screenshot](docs/showcase/README.md).
 
 ## Install and run
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/kdenlive/icon-dark.svg">
+    <img src="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/kdenlive/icon-light.svg" width="32" height="32" alt="" align="middle">
+  </picture>
+  Use <code>dcc-mcp-kdenlive serve</code> for the independent project service. The experimental native bridge requires a separate build.
+</p>
 
 Follow the authoritative [installation and lifecycle runbook](install.md) for
 acquisition, integrity checks, setup, verification, upgrades and removal.
