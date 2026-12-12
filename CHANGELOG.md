@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.1.6](https://github.com/dcc-mcp/dcc-mcp-kdenlive/compare/v0.1.5...v0.1.6) (2026-12-12)
+
+
+### Features
+
+* refresh DCC Buddy branding for Kdenlive ([c1f205e](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/c1f205e829ff8ff5a789f3e151053543c433b399))
+* refresh DCC Buddy branding for Kdenlive ([56dcff5](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/56dcff5adde6514d14778da3f6317e70b930a30f))
+
+
+### Documentation
+
+* pin published package images to the artwork revision ([831b5d2](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/831b5d220e53c1dab0b3e7b477dd294a10ee004e))
+* regenerate the DCC Buddy host matrix pointer ([0da6237](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/0da62377d310ce5cacb5c0403a10e0e4d1d8fa7a))
+* regenerate the DCC Buddy host matrix pointer ([dd1f767](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/dd1f7679a8a067c262f4238d1751c88d5effc839))
+
 ## [0.1.5](https://github.com/dcc-mcp/dcc-mcp-kdenlive/compare/v0.1.4...v0.1.5) (2026-12-04)
 
 
