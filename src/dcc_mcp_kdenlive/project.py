@@ -209,7 +209,7 @@ def create_project(
         display_aspect_num=str(aspect.numerator),
         display_aspect_den=str(aspect.denominator),
         colorspace="709",
-        description="DCC-MCP project",
+        description="DCC Buddy for Kdenlive project",
     )
     main_bin = ET.SubElement(root, "playlist", id="main_bin")
     for name, value in {

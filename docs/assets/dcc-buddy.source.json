@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "dcc-mcp/artwork",
+  "revision": "93d5f7b55ddb6877c1e3857d3e64252e6b17d667",
+  "parent": "0.2.0-rc.1",
+  "host": "kdenlive",
+  "product": "DCC Buddy for Kdenlive",
+  "manifest": "studio/adapters/manifest.json",
+  "manifestSha256": "29e3a18cd433cdf2c53e8a2fc39cbd134d61b2cbda1989c59490e35a804f4e74",
+  "status": "candidate",
+  "signoff": "pending",
+  "usage": {
+    "readmes": [
+      "README.md"
+    ],
+    "installation": "install.md",
+    "wheel": "dcc_mcp_kdenlive/artwork",
+    "colors": "unchanged",
+    "minimumWidth": {
+      "lockup": 480,
+      "icon": 16
+    }
+  },
+  "files": [
+    {
+      "source": "studio/adapters/kdenlive/lockup-light.svg",
+      "path": "docs/assets/dcc-buddy-kdenlive.svg",
+      "sha256": "111d25127d1579722c5a1bcfffcfb3ce045793c0bff7a92049346500531e10fb"
+    },
+    {
+      "source": "studio/adapters/kdenlive/lockup-dark.svg",
+      "path": "docs/assets/dcc-buddy-kdenlive-dark.svg",
+      "sha256": "3904b8f6a0b94a5fac1e6576fb08b85f1ca67af54035833bd4226da501dd000b"
+    },
+    {
+      "source": "studio/adapters/kdenlive/icon-light.svg",
+      "path": "docs/assets/dcc-buddy-kdenlive-icon.svg",
+      "sha256": "68cb1df679d6a182250d2f53c6f74efbdcc5b1eae9528cf5b66e652be5ae3e9e"
+    },
+    {
+      "source": "studio/adapters/kdenlive/icon-dark.svg",
+      "path": "docs/assets/dcc-buddy-kdenlive-icon-dark.svg",
+      "sha256": "2cf898965b36a3c793a098a443f54622c44c4a11b050c0d60fea17f65d5ab486"
+    }
+  ]
+}

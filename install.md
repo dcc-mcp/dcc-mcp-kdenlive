@@ -1,4 +1,12 @@
-# Install dcc-mcp-kdenlive
+# Install DCC Buddy for Kdenlive
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-kdenlive-icon-dark.svg">
+    <img src="docs/assets/dcc-buddy-kdenlive-icon.svg" width="32" height="32" alt="" align="middle">
+  </picture>
+  <code>dcc-mcp-kdenlive</code>
+</p>
 
 This is the agent installation and lifecycle runbook for the Kdenlive adapter.
 The adapter is an external Python service. It does not install an editor plugin,

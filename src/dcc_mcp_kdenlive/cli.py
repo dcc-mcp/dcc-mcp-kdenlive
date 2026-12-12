@@ -1,4 +1,4 @@
-"""CLI bootstrap: explicit host binding or independent file/render service."""
+"""DCC Buddy for Kdenlive — project files, MLT rendering and optional host binding."""
 
 import argparse
 import json

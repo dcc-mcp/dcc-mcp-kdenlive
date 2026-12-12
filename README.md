@@ -1,4 +1,11 @@
-# DCC-MCP Kdenlive
+# DCC Buddy for Kdenlive
+
+<picture>
+  <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-kdenlive-icon-dark.svg" width="32" height="32">
+  <source media="(max-width: 540px)" srcset="docs/assets/dcc-buddy-kdenlive-icon.svg" width="32" height="32">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-kdenlive-dark.svg">
+  <img src="docs/assets/dcc-buddy-kdenlive.svg" alt="DCC Buddy for Kdenlive" width="600">
+</picture>
 
 Agent tools for Kdenlive project files, installed effects and transitions, media,
 subtitles, and MLT rendering. Uses the DCC-MCP Core gateway, skill discovery,
@@ -42,6 +49,14 @@ The image is a generated illustration, not a live recording or export evidence.
 [Image sources, attribution and the original Kdenlive screenshot](docs/showcase/README.md).
 
 ## Install and run
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-kdenlive-icon-dark.svg">
+    <img src="docs/assets/dcc-buddy-kdenlive-icon.svg" width="32" height="32" alt="" align="middle">
+  </picture>
+  Use <code>dcc-mcp-kdenlive serve</code> for the independent project service. The experimental native bridge requires a separate build.
+</p>
 
 Follow the authoritative [installation and lifecycle runbook](install.md) for
 acquisition, integrity checks, setup, verification, upgrades and removal.
