@@ -94,6 +94,15 @@ def _resolve_thresholds(thresholds):
         if not low <= float(value) <= high:
             raise ValueError("Quality threshold out of range")
         resolved[key] = float(value)
+    # A warn threshold above its fail counterpart would let a value beyond the
+    # caller's fail bound still classify as pass, so validate the merged pairs.
+    for warn_key, fail_key in (
+        ("sync_warn_sec", "sync_fail_sec"),
+        ("duration_warn_sec", "duration_fail_sec"),
+        ("clipping_warn_dbfs", "clipping_fail_dbfs"),
+    ):
+        if resolved[warn_key] > resolved[fail_key]:
+            raise ValueError("Quality warn threshold must not exceed its fail threshold")
     return resolved
 
 
@@ -219,7 +228,10 @@ def _loudness_check(source, audios, thresholds, timeout):
             "-map",
             "0:a:0",
             "-af",
-            "ebur128=peak=true",
+            # framelog=quiet suppresses the periodic per-frame log while keeping
+            # the final summary, so long inputs cannot push it past run_native's
+            # output cap and be misread as silence.
+            "ebur128=peak=true:framelog=quiet",
             "-f",
             "null",
             "-",
@@ -308,6 +320,9 @@ def _visual_check(source, kind, videos, total_duration, thresholds, timeout):
             "-nostats",
             "-i",
             str(source),
+            # Analyse exactly the stream used for the interval duration basis.
+            "-map",
+            "0:v:0",
             "-vf",
             expression,
             "-an",

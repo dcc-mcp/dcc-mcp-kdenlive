@@ -59,6 +59,18 @@ class TestThresholdValidation:
     def test_defaults_are_returned_verbatim(self):
         assert _resolve_thresholds(None) == DEFAULT_THRESHOLDS
 
+    @pytest.mark.parametrize(
+        "override",
+        [
+            {"sync_fail_sec": 0.02},
+            {"duration_warn_sec": 5, "duration_fail_sec": 2},
+            {"clipping_warn_dbfs": 0, "clipping_fail_dbfs": -1},
+        ],
+    )
+    def test_warn_must_not_exceed_fail_after_merge(self, override):
+        with pytest.raises(ValueError, match="warn threshold"):
+            verify_render_output(__file__, thresholds=override)
+
 
 def _make_video(path, video_filter, audio_filter):
     subprocess.run(
@@ -152,3 +164,46 @@ def test_report_is_repeatable(tmp_path):
     first = verify_render_output(str(path))
     second = verify_render_output(str(path))
     assert first == second
+
+
+@pytest.mark.live
+@pytest.mark.skipif(os.environ.get("KDENLIVE_LIVE_TEST") != "1", reason="Requires installed FFmpeg")
+def test_long_audible_sample_is_not_misread_as_silent(tmp_path):
+    # The default ebur128 framelog grows with duration and can push the final
+    # summary past run_native's output cap; framelog=quiet keeps it bounded.
+    path = tmp_path / "long.mp4"
+    subprocess.run(
+        [
+            executable("ffmpeg"),
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "color=c=red:s=64x64:r=5:d=120",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=frequency=1000:sample_rate=8000:d=120",
+            "-map",
+            "0:v",
+            "-map",
+            "1:a",
+            "-c:v",
+            "mpeg4",
+            "-c:a",
+            "pcm_s16le",
+            "-t",
+            "120",
+            "-y",
+            str(path),
+        ],
+        check=True,
+        timeout=120,
+    )
+    report = verify_render_output(str(path))
+    loudness = report["checks"]["loudness"]
+    assert loudness["integrated_lufs"] is not None
+    assert loudness["status"] != "fail"
+    assert "silent" not in loudness["message"]
