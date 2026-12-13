@@ -87,6 +87,12 @@ GROUPS = {
             "write_subtitles": "Write validated, ordered subtitle cues to a new UTF-8 SRT file for editor import.",
         },
     ),
+    "quality": (
+        "quality",
+        {
+            "verify_render_output": "Read-only render QC that reports duration/stream consistency, loudness and clipping, A/V sync, black and freeze intervals with pass/warn/fail thresholds.",
+        },
+    ),
     "setup": (
         "runtime",
         {
@@ -136,7 +142,42 @@ TOOL_OVERRIDES = {
     },
 }
 
+THRESHOLDS_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "loudness_target_lufs": {"type": "number", "minimum": -70, "maximum": 0},
+        "loudness_tolerance_lu": {"type": "number", "minimum": 0, "maximum": 50},
+        "silence_lufs": {"type": "number", "minimum": -70, "maximum": 0},
+        "clipping_warn_dbfs": {"type": "number", "minimum": -60, "maximum": 0},
+        "clipping_fail_dbfs": {"type": "number", "minimum": -6, "maximum": 6},
+        "sync_warn_sec": {"type": "number", "minimum": 0, "maximum": 10},
+        "sync_fail_sec": {"type": "number", "minimum": 0, "maximum": 60},
+        "duration_warn_sec": {"type": "number", "minimum": 0, "maximum": 60},
+        "duration_fail_sec": {"type": "number", "minimum": 0, "maximum": 600},
+        "black_min_duration_sec": {"type": "number", "minimum": 0, "maximum": 3600},
+        "black_fail_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "freeze_min_duration_sec": {"type": "number", "minimum": 0, "maximum": 3600},
+        "freeze_fail_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+    },
+}
+TOOL_OVERRIDES["verify_render_output"] = {
+    "input_schema": {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["path"],
+        "properties": {
+            "path": {"type": "string", "minLength": 1},
+            "thresholds": THRESHOLDS_SCHEMA,
+            "timeout": {"type": "number", "minimum": 1, "maximum": 86400, "default": 120},
+        },
+    },
+    "timeout_hint_secs": 300,
+}
+
 PNG_GUIDANCE = "For a lossless encoded still, set preset to `png` and supply the same nonnegative frame for `start` and `end`. The project width and height must each be at most 4096. The tool exports one 8-bit RGBA PNG, checks its header and native stream dimensions, and publishes without replacing an existing file. PNG encoding does not guarantee identical rendering across fonts, displays or project changes; compare decoded pixels when validating those differences."
+
+QUALITY_GUIDANCE = "`verify_render_output` is strictly read-only. It accepts a rendered media path plus optional numeric thresholds and returns one deterministic JSON report with pass/warn/fail verdicts for stream/duration consistency, integrated loudness and true peak, A/V start offset, black intervals and freeze intervals. Analysis uses FFprobe and FFmpeg with a null muxer; no output file is created, replaced or removed. The overall status is the worst individual verdict. Intervals are reported in seconds; thresholds are inclusive and validated against fixed numeric bounds."
 
 PACKAGING_GUIDANCE = "`package_project` accepts explicit media roots already authorized for the task. It copies only referenced regular media, uses content-addressed filenames to avoid basename collisions, and records bytes and SHA-256 without private source paths. Media resources are relative; the native root is empty so Kdenlive can recover the directory from the opened document's location instead of the editor's launch directory. Existing destinations are never replaced. Cancellation/error removes staging, not the source. Linux uses atomic no-replace directory publication; platforms without that primitive fail closed. File/color producers and bounded audited effects are supported; indirect title/effect dependencies, remote media and symlinks are rejected. These limits are not a sandbox against hostile parsers or concurrent directory attackers. Open the packaged native project and render it through MCP after packaging; structural/hash checks alone are not editor or render acceptance."
 
@@ -148,6 +189,7 @@ READ = {
     "inspect_project",
     "validate_project",
     "probe_media",
+    "verify_render_output",
 }
 
 
@@ -286,6 +328,11 @@ def generate():
                 + PACKAGING_GUIDANCE
                 + "\n",
                 encoding="utf-8",
+            )
+        if group == "quality":
+            skill = directory / "SKILL.md"
+            skill.write_text(
+                skill.read_text(encoding="utf-8") + "\n" + QUALITY_GUIDANCE + "\n", encoding="utf-8"
             )
 
 

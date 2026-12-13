@@ -28,6 +28,7 @@ EXPECTED_TOOLS = {
     "kdenlive-effects": {"add_effect", "set_properties", "remove_effect", "add_transition"},
     "kdenlive-catalog": {"query_services", "list_assets", "describe_asset"},
     "kdenlive-export": {"render_project"},
+    "kdenlive-quality": {"verify_render_output"},
     "kdenlive-interchange": {"probe_media", "write_subtitles"},
     "kdenlive-setup": {"get_status"},
     "kdenlive-native": {"handshake", "project_state", "insert_clip", "move_clip", "undo", "redo"},
@@ -175,7 +176,7 @@ class SkillGeneratorTests(unittest.TestCase):
             {group: {tool["name"] for tool in tools} for group, tools in before.items()},
             EXPECTED_TOOLS,
         )
-        self.assertEqual(sum(len(tools) for tools in before.values()), 27)
+        self.assertEqual(sum(len(tools) for tools in before.values()), 28)
         with host_free():
             load_generator(self.package).generate()
         after = manifests(self.package)
@@ -183,7 +184,7 @@ class SkillGeneratorTests(unittest.TestCase):
             {group: {tool["name"] for tool in tools} for group, tools in after.items()},
             EXPECTED_TOOLS,
         )
-        self.assertEqual(sum(len(tools) for tools in after.values()), 27)
+        self.assertEqual(sum(len(tools) for tools in after.values()), 28)
         self.assertEqual(snapshot(self.package / "skills/kdenlive-native"), native)
         self.assert_package_contract(self.package)
         for group, tools in after.items():
