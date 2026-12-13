@@ -1,0 +1,115 @@
+{
+  "tools": [
+    {
+      "name": "verify_render_output",
+      "description": "Read-only render QC that reports duration/stream consistency, loudness and clipping, A/V sync, black and freeze intervals with pass/warn/fail thresholds.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "thresholds": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "loudness_target_lufs": {
+                "type": "number",
+                "minimum": -70,
+                "maximum": 0
+              },
+              "loudness_tolerance_lu": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 50
+              },
+              "silence_lufs": {
+                "type": "number",
+                "minimum": -70,
+                "maximum": 0
+              },
+              "clipping_warn_dbfs": {
+                "type": "number",
+                "minimum": -60,
+                "maximum": 0
+              },
+              "clipping_fail_dbfs": {
+                "type": "number",
+                "minimum": -6,
+                "maximum": 6
+              },
+              "sync_warn_sec": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "sync_fail_sec": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 60
+              },
+              "duration_warn_sec": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 60
+              },
+              "duration_fail_sec": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 600
+              },
+              "black_min_duration_sec": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "black_fail_ratio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "freeze_min_duration_sec": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "freeze_fail_ratio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "timeout": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 86400,
+            "default": 120
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "source_file": "scripts/verify_render_output.py",
+      "execution": "sync",
+      "job_strategy": "monolithic",
+      "affinity": "any",
+      "enforce_thread_affinity": true,
+      "requires_in_process": true,
+      "timeout_hint_secs": 300,
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": true,
+        "deferred_hint": false
+      }
+    }
+  ]
+}
