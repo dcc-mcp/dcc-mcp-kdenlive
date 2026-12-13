@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dcc-mcp-kdenlive"
-version = "0.1.5" # x-release-please-version
+version = "0.1.6" # x-release-please-version
 description = "DCC Buddy for Kdenlive — Project editing, MLT rendering and scoped editor control"
 readme = "README.md"
 requires-python = ">=3.7"
