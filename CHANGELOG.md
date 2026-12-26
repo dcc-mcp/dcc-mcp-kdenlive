@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.7](https://github.com/dcc-mcp/dcc-mcp-kdenlive/compare/v0.1.6...v0.1.7) (2026-12-26)
+
+
+### Bug Fixes
+
+* **ci:** pin vx-just toolchain workflow to vx-org release ([e424531](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/e424531a01e0834faebdfdd4e6944db981deca38))
+
+
+### Documentation
+
+* refresh the generated DCC Buddy host matrix pointer ([fdca204](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/fdca2049509e0fcf3218eea15b9794628bd7e211))
+* refresh the generated DCC Buddy host matrix pointer ([631361b](https://github.com/dcc-mcp/dcc-mcp-kdenlive/commit/631361b96918cbe105c3d2bf4b12d4d886d6b7e2))
+
 ## [0.1.6](https://github.com/dcc-mcp/dcc-mcp-kdenlive/compare/v0.1.5...v0.1.6) (2026-12-13)
 
 
